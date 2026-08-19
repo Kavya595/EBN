@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: #FAF8F4;
+  color: #1B1E24;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', serif;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+::selection {
+  background: #C6A05C;
+  color: #0B1E3D;
+}
+
+/* thin luxury scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #FAF8F4; }
+::-webkit-scrollbar-thumb { background: #0B1E3D; border-radius: 10px; }
+
+.why-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 30, 61, 0.15) transparent;
+}
+.why-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.why-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.why-scroll::-webkit-scrollbar-thumb {
+  background: rgba(11, 30, 61, 0.15);
+  border-radius: 10px;
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-[10px] text-[12.5px] tracking-[0.22em] uppercase font-bold text-red mb-4;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1.5px;
+    @apply bg-red inline-block;
+  }
+  .eyebrow-gold {
+    @apply text-gold;
+  }
+  .eyebrow-gold::before {
+    @apply bg-gold;
+  }
+  .container-lux {
+    @apply w-full max-w-container mx-auto px-6 md:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-[10px] px-8 py-4 rounded-full font-semibold text-[14.5px] tracking-[0.01em] cursor-pointer whitespace-nowrap transition-all duration-500 ease-lux;
+  }
+  .btn-primary {
+    @apply bg-red-gradient text-white shadow-[0_14px_30px_-10px_rgba(183,32,46,0.55)] hover:-translate-y-1 hover:shadow-[0_20px_40px_-12px_rgba(183,32,46,0.65)];
+    background-size: 200% 200%;
+  }
+  .btn-primary:hover { background-position: 100% 0; }
+  .btn-ghost {
+    @apply bg-white/10 text-white border border-white/35 backdrop-blur-md hover:bg-white/20 hover:-translate-y-1;
+  }
+  .btn-dark {
+    @apply bg-navy text-white hover:bg-navy-2 hover:-translate-y-1;
+  }
+  .section-head {
+    @apply max-w-xl mb-16;
+  }
+  .section-head.center {
+    @apply mx-auto text-center;
+  }
+  .section-head h2 {
+    @apply text-[clamp(32px,4vw,52px)] font-normal text-navy;
+  }
+  .section-head h2.text-white {
+    color: #ffffff;
+  }
+  .section-head p {
+    @apply mt-4 text-slate text-[16.5px] leading-[1.75];
+  }
+  .section-head p.text-white\/65 {
+    color: rgba(255, 255, 255, 0.65);
+  }
+}
